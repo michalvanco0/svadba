@@ -1,11 +1,182 @@
 <!DOCTYPE html>
 <html lang="sk">
-<head>  
+<head>
     <meta charset="UTF-8">
-    <title>Vancovci</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <title>Oznamko</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #ffffff;
+           background-image: linear-gradient(rgba(10, 15, 20, 0.65), rgba(10, 15, 20, 0.75)), 
+                  url('pozadie.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(15, 23, 30, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(100px);
+            border: none;
+            border-radius: 20px;
+            padding: 50px 35px;
+            max-width: 650px;
+            width: 100%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 500;
+            line-height: 1.4;
+            margin-bottom: 35px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-calendar {
+            display: inline-block;
+            background: linear-gradient(135deg, #00e5ff 0%, #00b8d4 100%);
+            color: #05161a;
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 18px 132px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+            margin-bottom: 45px;
+        }
+
+        .btn-calendar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.7);
+            background: linear-gradient(135deg, #18ffff 0%, #00e5ff 100%);
+        }
+
+        .btn-calendar:active {
+            transform: translateY(0);
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .time-box {
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            border-radius: 12px;
+            padding: 15px 10px;
+            min-width: 95px;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #00e5ff;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .time-box small {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #cbd5e1;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+            .btn-calendar {
+                font-size: 1rem;
+                padding: 15px 24px;
+            }
+            .time-box {
+                min-width: 72px;
+                padding: 10px 5px;
+            }
+            .time-box span {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h1>Klara a Michal</h1>
-    <p>My sme zasnubeni a budeme mat svadbu 11.9.2027.</p>
+
+    <div class="container">
+        <h1>Budeme sa brať a chceme, aby si tam bol aj ty, tak si ulož <br> dátum svadby 11. 9. 2027 <br> do kalendára</h1>
+        
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Svadba:+Klára+%E2%9D%A4%EF%B8%8F+Michal&dates=20270911/20270911&ctz=Europe/Mnisek+nad+Popradom&location=Mníšek+nad+Popradom,+Slovensko" 
+           target="_blank" 
+           rel="noopener noreferrer" 
+           class="btn-calendar">
+            Uložiť
+        </a>
+
+        <div class="countdown" id="countdown">
+            <div class="time-box">
+                <span id="days">0</span>
+                <small>Dní</small>
+            </div>
+            <div class="time-box">
+                <span id="hours">00</span>
+                <small>Hodín</small>
+            </div>
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <small>Minút</small>
+            </div>
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <small>Sekúnd</small>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const weddingDate = new Date(2027, 9, 11, 15, 0, 0).getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
 </body>
 </html>
