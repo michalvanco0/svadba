@@ -353,7 +353,7 @@
                 </div>
                 <div class="time-unit">
                     <span id="seconds">00</span>
-                    <small>Sekúnd</small>
+                    <small>Sek</small>
                 </div>
             </div>
         </div>
@@ -370,11 +370,6 @@
         function updateCountdown() {
             const now = new Date().getTime();
             const distance = weddingDate - now;
-
-            if (distance < 0) {
-                document.getElementById("countdown").innerHTML = "<div style='padding: 6px 18px; font-weight: 600;'>Už sme svoji!</div>";
-                return;
-            }
 
             const days = Math.floor(distance / (1000 * 60 * 60 * 24));
             const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
