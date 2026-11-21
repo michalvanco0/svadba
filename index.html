@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klára & Michal</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 
-    <title>Oznamko</title>
     <style>
         * {
             margin: 0;
@@ -21,148 +22,317 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            text-align: center;
             color: #ffffff;
-           background-image: linear-gradient(rgba(10, 15, 20, 0.65), rgba(10, 15, 20, 0.75)), 
-                  url('pozadie.png');
+            background-image: 
+                radial-gradient(circle at center, rgba(10, 18, 26, 0.35) 0%, rgba(6, 12, 18, 0.78) 100%),
+                url('pozadie.png');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
-            padding: 20px;
+            padding: 24px;
+            overflow-x: hidden;
         }
 
-        .container {
-            background: rgba(15, 23, 30, 0.1);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(100px);
-            border: none;
-            border-radius: 20px;
-            padding: 50px 35px;
-            max-width: 650px;
+        .card {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            align-items: center;
+            gap: 36px;
+
+            background: linear-gradient(
+                135deg,
+                rgba(14, 24, 34, 0.42) 0%,
+                rgba(8, 15, 22, 0.80) 100%
+            );
+            backdrop-filter: blur(3px) saturate(135%);
+            -webkit-backdrop-filter: blur(18px) saturate(135%);
+
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 36px;
+            padding: 52px 56px;
+            max-width: 920px;
             width: 100%;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+
+            box-shadow: 
+                0 30px 70px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+            animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            border-radius: 27px;
+            border: 1px solid rgba(0, 229, 255, 0.14);
+            pointer-events: none;
+        }
+
+        .content {
+            text-align: left;
+            z-index: 1;
+        }
+
+        .names-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 3.5px;
+            color: #67e8f9;
+            margin-bottom: 16px;
         }
 
         h1 {
-            font-size: 2rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.55rem;
             font-weight: 500;
-            line-height: 1.4;
-            margin-bottom: 35px;
-            letter-spacing: 0.5px;
+            line-height: 1.25;
+            color: #f8fafc;
+            margin-bottom: 18px;
+        }
+
+        h1 em {
+            font-style: italic;
+            color: #a5f3fc;
+        }
+
+        .date-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #00e5ff;
+            margin-bottom: 30px;
         }
 
         .btn-calendar {
-            display: inline-block;
-            background: linear-gradient(135deg, #00e5ff 0%, #00b8d4 100%);
-            color: #05161a;
-            font-size: 1.25rem;
-            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%);
+            color: #04151a;
+            font-size: 1.05rem;
+            font-weight: 600;
             text-decoration: none;
-            padding: 18px 132px;
-            border-radius: 20px;
-            border: none;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
-            margin-bottom: 45px;
+            padding: 16px 34px;
+            border-radius: 50px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 10px 28px rgba(6, 182, 212, 0.35);
+            margin-bottom: 34px;
+        }
+
+        .btn-calendar svg {
+            width: 19px;
+            height: 19px;
+            stroke-width: 2.2;
         }
 
         .btn-calendar:hover {
             transform: translateY(-3px);
-            box-shadow: 0 0 30px rgba(0, 229, 255, 0.7);
-            background: linear-gradient(135deg, #18ffff 0%, #00e5ff 100%);
+            box-shadow: 0 15px 35px rgba(34, 211, 238, 0.55);
+            background: linear-gradient(135deg, #67e8f9 0%, #22d3ee 100%);
         }
 
-        .btn-calendar:active {
-            transform: translateY(0);
+        .countdown-bar {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 14px 8px;
         }
 
-        .countdown {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
+        .time-unit {
+            padding: 0 18px;
+            text-align: center;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .time-box {
-            background: rgba(0, 0, 0, 0.45);
-            border: 1px solid rgba(0, 229, 255, 0.2);
-            border-radius: 12px;
-            padding: 15px 10px;
-            min-width: 95px;
+        .time-unit:last-child {
+            border-right: none;
         }
 
-        .time-box span {
+        .time-unit span {
             display: block;
-            font-size: 2.2rem;
+            font-size: 1.75rem;
             font-weight: 700;
-            color: #00e5ff;
+            color: #ffffff;
             font-variant-numeric: tabular-nums;
+            line-height: 1.15;
         }
 
-        .time-box small {
-            font-size: 0.85rem;
+        .time-unit small {
+            font-size: 0.72rem;
+            font-weight: 400;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #cbd5e1;
+            letter-spacing: 1.2px;
+            color: #94a3b8;
         }
 
-        @media (max-width: 480px) {
+        .visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+            min-height: 280px;
+        }
+
+        .glow-circle {
+            position: absolute;
+            width: 270px;
+            height: 270px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.25) 0%, rgba(34, 211, 238, 0) 70%);
+            border: 1px solid rgba(103, 232, 249, 0.18);
+            z-index: -1;
+        }
+
+        .couple-illustration {
+            position: absolute;
+            width: 530px;      
+            max-width: none;    
+            max-height: none; 
+            top: -100px;
+            height: auto;        
+            object-fit: contain;
+            filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.5));
+            animation: floatSlow 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        @media (max-width: 820px) {
+            .card {
+                grid-template-columns: 1fr;
+                padding: 36px 24px 40px 24px;
+                gap: 24px;
+                text-align: center;
+            }
+            .visual {
+                order: -1;
+                min-height: auto;
+            }
+            .content {
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .names-eyebrow::after {
+                display: none;
+            }
+            .glow-circle {
+                width: 200px;
+                height: 200px;
+            }
+            .couple-illustration {
+                position: static;
+                width: 220px;
+            }
             h1 {
-                font-size: 1.5rem;
+                font-size: 2rem;
             }
-            .btn-calendar {
-                font-size: 1rem;
-                padding: 15px 24px;
+            .time-unit {
+                padding: 0 12px;
             }
-            .time-box {
-                min-width: 72px;
-                padding: 10px 5px;
-            }
-            .time-box span {
-                font-size: 1.6rem;
+            .time-unit span {
+                font-size: 1.45rem;
             }
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <h1>Budeme sa brať a chceme, aby si tam bol aj ty, tak si ulož <br> dátum svadby 11. 9. 2027 <br> do kalendára</h1>
-        
-        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Svadba:+Klára+%E2%9D%A4%EF%B8%8F+Michal&dates=20270911/20270911&ctz=Europe/Mnisek+nad+Popradom&location=Mníšek+nad+Popradom,+Slovensko" 
-           target="_blank" 
-           rel="noopener noreferrer" 
-           class="btn-calendar">
-            Uložiť
-        </a>
+    <main class="card">
+        <div class="content">
+            <div class="names-eyebrow">Klára &amp; Michal</div>
+            
+            <h1>Budeme sa brať! 
+                <br>
+                A chceme, aby si tam bol <em>aj ty,</em>
+                <br>
+                tak si radšej rezervuj dátum: 
+                <br>
+                <strong><em>11.9.2027</em></strong>
+            </h1>
 
-        <div class="countdown" id="countdown">
-            <div class="time-box">
-                <span id="days">0</span>
-                <small>Dní</small>
+            
+            <div class="date-pill">Mníšek nad Popradom</div>
+
+            <div>
+                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Svadba:+Kl%C3%A1ra+%E2%9D%A4%EF%B8%8F+Michal&dates=20270911/20270912&ctz=Europe/Bratislava&location=Mn%C3%AD%C5%A1ek+nad+Popradom,+Slovensko" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="btn-calendar">
+                    Uložiť do kalendára
+                </a>
             </div>
-            <div class="time-box">
-                <span id="hours">00</span>
-                <small>Hodín</small>
-            </div>
-            <div class="time-box">
-                <span id="minutes">00</span>
-                <small>Minút</small>
-            </div>
-            <div class="time-box">
-                <span id="seconds">00</span>
-                <small>Sekúnd</small>
+
+            <div class="countdown-bar" id="countdown">
+                <div class="time-unit">
+                    <span id="days">0</span>
+                    <small>Dní</small>
+                </div>
+                <div class="time-unit">
+                    <span id="hours">00</span>
+                    <small>Hodín</small>
+                </div>
+                <div class="time-unit">
+                    <span id="minutes">00</span>
+                    <small>Minút</small>
+                </div>
+                <div class="time-unit">
+                    <span id="seconds">00</span>
+                    <small>Sekúnd</small>
+                </div>
             </div>
         </div>
-    </div>
+
+        <div class="visual">
+            <div class="glow-circle"></div>
+            <img src="manzelia.png" alt="Klára a Michal" class="couple-illustration">
+        </div>
+    </main>
 
     <script>
-        const weddingDate = new Date(2027, 9, 11, 15, 0, 0).getTime();
+        const weddingDate = new Date(2027, 8, 11, 15, 0, 0).getTime();
 
         function updateCountdown() {
             const now = new Date().getTime();
             const distance = weddingDate - now;
+
+            if (distance < 0) {
+                document.getElementById("countdown").innerHTML = "<div style='padding: 6px 18px; font-weight: 600;'>Už sme svoji!</div>";
+                return;
+            }
 
             const days = Math.floor(distance / (1000 * 60 * 60 * 24));
             const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
