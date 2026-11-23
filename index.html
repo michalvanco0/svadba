@@ -146,18 +146,22 @@
         }
 
         .countdown-bar {
-            display: inline-flex;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
             align-items: center;
+            width: 100%;
+            max-width: 420px;
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 20px;
-            padding: 14px 8px;
+            padding: 12px 4px;
         }
 
         .time-unit {
-            padding: 0 18px;
+            padding: 0 4px;
             text-align: center;
             border-right: 1px solid rgba(255, 255, 255, 0.1);
+            min-width: 0;
         }
 
         .time-unit:last-child {
@@ -166,7 +170,7 @@
 
         .time-unit span {
             display: block;
-            font-size: 1.75rem;
+            font-size: clamp(1.0rem, 4.5vw, 1.75rem);
             font-weight: 700;
             color: #ffffff;
             font-variant-numeric: tabular-nums;
@@ -174,11 +178,13 @@
         }
 
         .time-unit small {
-            font-size: 0.72rem;
+            display: block;
+            font-size: clamp(0.6rem, 2.2vw, 0.72rem);
             font-weight: 400;
             text-transform: uppercase;
-            letter-spacing: 1.2px;
+            letter-spacing: 0.8px;
             color: #94a3b8;
+            margin-top: 2px;
         }
 
         .visual {
@@ -295,18 +301,6 @@
             .date-pill {
                 font-size: 0.92rem;
                 padding: 8px 14px;
-            }
-
-            .countdown-bar {
-                max-width: 100%;
-            }
-
-            .time-unit {
-                padding: 0 10px;
-            }
-
-            .time-unit span {
-                font-size: 1.4rem;
             }
         }
     </style>
